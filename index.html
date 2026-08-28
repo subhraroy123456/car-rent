@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>car-rent</title>
+        <link rel="stylesheet" href="styles/style.css" />
+        <link rel="stylesheet" href="styles/responsive.css" />
+        <link rel="stylesheet" href="styles/bootstrap.min.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" />
+        <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    </head>
+
+    <body>
+
+        <!-- <div class="scrollToTopBtn">
+            <i class="fa-solid fa-angle-up"></i>
+        </div> -->
+
+        <div class="sidebar">
+            <div class="sidebar-top">
+                <div class="logo">
+                    <a href="index.html" class="logo-sm"><img src="imgs/logo-v.png" alt=""></a>
+                    <a href="index.html" class="logo-lg"><img src="imgs/Logo.png" alt=""></a>
+                </div>
+                <div class="sidebar-content">
+                    <ul class="list-unstyled p-0 m-0 ul-top">
+                        <li><a href="" class="active">
+                                <iconify-icon icon="radix-icons:dashboard"></iconify-icon>
+                                <span>dashboard</span>
+                            </a></li>
+                        <li><a href="">
+                                <iconify-icon icon="ic:outline-directions-car-filled"></iconify-icon>
+                                <span>drivers</span>
+                            </a></li>
+                        <li><a href="">
+                                <iconify-icon icon="tabler:brand-booking"></iconify-icon>
+                                <span>bookings</span>
+                            </a></li>
+                        <li><a href="">
+                                <iconify-icon icon="ci:notification"></iconify-icon>
+                                <span>notification</span>
+                            </a></li>
+                        <li><a href="">
+                                <iconify-icon icon="icon-park-outline:setting"></iconify-icon>
+                                <span>settings</span>
+                            </a></li>
+                    </ul>
+                    <hr style="background-color: rgba(255, 255, 255, 0.336);">
+                    <ul class="list-unstyled p-0 m-0 ul-top">
+                        <li><a href="">
+                                <iconify-icon icon="fluent:payment-32-regular"></iconify-icon>
+                                <span>payment details</span>
+                            </a></li>
+                        <li><a href="">
+                                <iconify-icon icon="ant-design:transaction-outlined"></iconify-icon>
+                                <span>transaction</span>
+                            </a></li>
+                        <li><a href="">
+                                <iconify-icon icon="icon-park-outline:table-report"></iconify-icon>
+                                <span>rental report</span>
+                            </a></li>
+
+                    </ul>
+                </div>
+
+
+            </div>
+            <div class="sidebar-btm">
+                <a href="" class="logout">
+                    <iconify-icon icon="humbleicons:logout"></iconify-icon> <span>logout</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="dashboard-right">
+
+            <div class="row g-0">
+                <div class="col-12 col-md-3">
+                    <div class="dashboard-right-left">
+                        <div class="dashboard-right-left-heading">
+                            <h5 class="mb-1">Today's Statistics</h5>
+                            <span>Tue, 14 Nov, 2022, 11.30 AM </span>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="dashboard-card-header">
+                                <span>income</span>
+                                <div class="badgee">today</div>
+                            </div>
+
+                            <div class="dashboard-card-info">
+                                <div class="income-abs">
+                                    <span>-1.5%</span>
+                                </div>
+                                <h4 class="mb-1">$ 9460.00</h4>
+                                <p>Compared to $9940 yesterday</p>
+                            </div>
+
+                            <div class="dashboard-card-footer">
+                                <span>Last week Income</span>
+                                <div class="amount">$25658.00</div>
+                            </div>
+                        </div>
+
+
+                        <div class="dashboard-card">
+                            <div class="dashboard-card-header">
+                                <span>expenses</span>
+                                <div class="badgee">today</div>
+                            </div>
+
+                            <div class="dashboard-card-info">
+                                <div class="income-abs income-abs-success">
+                                    <span>-1.5%</span>
+                                </div>
+                                <h4 class="mb-1">$ 5660.00</h4>
+                                <p>Compared to $9940 yesterday</p>
+                            </div>
+
+                            <div class="dashboard-card-footer">
+                                <span>Last week Income</span>
+                                <div class="amount">$25658.00</div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="dashboard-card-header">
+                                <span>Hire vs Cancel</span>
+                                <div class="badgee">today</div>
+                            </div>
+
+                            <div class="dashboard-card-info">
+                                <!-- <div class="income-abs income-abs-success">
+                                    <span>-1.5%</span>
+                                </div>
+                                <h4 class="mb-1">$ 5660.00</h4>
+                                <p>Compared to $9940 yesterday</p> -->
+
+
+                                <div id="piechart"></div>
+
+                                <ul class="list-unstyled p-0 m-0">
+                                    <li>
+                                        <div class="chart-info-left">
+                                            <div class="circle blue"></div>
+                                            <h6 class="mb-0">total hired</h6>
+                                        </div>
+                                        <span>54%</span>
+                                    </li>
+                                    <li>
+                                        <div class="chart-info-left">
+                                            <div class="circle green"></div>
+                                            <h6 class="mb-0">total canceled</h6>
+                                        </div>
+                                        <span>20%</span>
+                                    </li>
+                                    <li>
+                                        <div class="chart-info-left">
+                                            <div class="circle orange"></div>
+                                            <h6 class="mb-0">total pending</h6>
+                                        </div>
+                                        <span>26%</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="dashboard-card-footer">
+                                <span>Last week Income</span>
+                                <div class="amount">$25658.00</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-9">
+                    <div class="dashboard-right-end">
+                        <div class="dashboard-right-header">
+                            <div class="bars"><iconify-icon icon="prime:bars"></iconify-icon></div>
+                            <div class="notification">
+                                <iconify-icon icon="ci:notification"></iconify-icon>
+                            </div>
+                            <div class="search">
+                                <form action="">
+                                    <input type="text" placeholder="Search Here">
+                                    <button type="submit"><iconify-icon icon="ic:baseline-search"></iconify-icon></button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-right-content">
+                            <div class="row g-3">
+                                <div class="col-12 col-md-4">
+                                    <div class="dashboard-box">
+                                        <div class="dashboard-box-info">
+                                            <span>300</span>
+                                            <h5 class="mb-0">Total Visitor</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <div class="dashboard-box dashboard-box2">
+                                        <div class="dashboard-box-info">
+                                            <span>300</span>
+                                            <h5 class="mb-0">Total Visitor</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <div class="dashboard-box dashboard-box3">
+                                        <div class="dashboard-box-info">
+                                            <span>300</span>
+                                            <h5 class="mb-0">Total Visitor</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dashboard-card mt-4">
+                                <div class="dashboard-card-heading">
+                                    <h5 class="mb-0">Live Car Status</h5>
+                                    <div class="dashboard-card-heading-right">
+                                        <iconify-icon icon="material-symbols:filter-center-focus"></iconify-icon> <span>Filter</span>
+                                    </div>
+                                </div>
+                                <div class="dashboard-card-info">
+                                    <div class="table-responsive">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>No.</th>
+                                                    <th>Car No.</th>
+                                                    <th>Driver</th>
+                                                    <th>Status</th>
+                                                    <th>Earning</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+
+                                            <tbody>
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td class=""><span class="car-badge">6564</span></td>
+                                                    <td>John Doe</td>
+                                                    <td class=""><span class="status green">completed</span></td>
+                                                    <td>$35.44</td>
+                                                    <td class=""><button class="action-btn" type="button">details</button></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>2</td>
+                                                    <td class=""><span class="car-badge">6564</span></td>
+                                                    <td>John Doe</td>
+                                                    <td class=""><span class="status green">completed</span></td>
+                                                    <td>$35.44</td>
+                                                    <td class=""><button class="action-btn" type="button">details</button></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>3</td>
+                                                    <td class=""><span class="car-badge">6564</span></td>
+                                                    <td>John Doe</td>
+                                                    <td class=""><span class="status green">completed</span></td>
+                                                    <td>$35.44</td>
+                                                    <td class=""><button class="action-btn" type="button">details</button></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>4</td>
+                                                    <td class=""><span class="car-badge">6564</span></td>
+                                                    <td>John Doe</td>
+                                                    <td class=""><span class="status green">completed</span></td>
+                                                    <td>$35.44</td>
+                                                    <td class=""><button class="action-btn" type="button">details</button></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>5</td>
+                                                    <td class=""><span class="car-badge">6564</span></td>
+                                                    <td>John Doe</td>
+                                                    <td class=""><span class="status green">completed</span></td>
+                                                    <td>$35.44</td>
+                                                    <td class=""><button class="action-btn" type="button">details</button></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>6</td>
+                                                    <td class=""><span class="car-badge">6564</span></td>
+                                                    <td>John Doe</td>
+                                                    <td class=""><span class="status green">completed</span></td>
+                                                    <td>$35.44</td>
+                                                    <td class=""><button class="action-btn" type="button">details</button></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>7</td>
+                                                    <td class=""><span class="car-badge">6564</span></td>
+                                                    <td>John Doe</td>
+                                                    <td class=""><span class="status green">completed</span></td>
+                                                    <td>$35.44</td>
+                                                    <td class=""><button class="action-btn" type="button">details</button></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dashboard-card">
+                                <div class="dashboard-card-heading">
+                                    <h5 class="mb-0">Earning Summary</h5>
+                                    <div class="dashboard-card-heading-right">
+                                        
+                                    </div>
+                                </div>
+                                <div class="dashboard-card-info">
+                                    <div id="line_top_x"></div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+        <script src="js/bootstrap.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+        <script src="https://code.iconify.design/iconify-icon/1.0.2/iconify-icon.min.js"></script>
+        <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+        <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+        <script src="js/custom.js"></script>
+
+
+        <script type="text/javascript">
+            // Load google charts
+            google.charts.load('current', { 'packages': ['corechart'] });
+            google.charts.setOnLoadCallback(drawChart);
+
+            // Draw the chart and set the chart values
+            function drawChart() {
+                var data = google.visualization.arrayToDataTable([
+                    ['Task', 'Hours per Day'],
+                    ['Hire', 2],
+                    ['Cancel', 3],
+                    ['Pending', 5]
+                ]);
+
+                // Optional; add a title and set the width and height of the chart
+                var options = { 'title': 'Hire & Cancel' };
+
+                // Display the chart inside the <div> element with id="piechart"
+                var chart = new google.visualization.PieChart(document.getElementById('piechart'));
+                chart.draw(data, options);
+            }
+        </script>
+
+        <script>
+            const bars = document.querySelector('.bars')
+            const sidebar = document.querySelector('.sidebar')
+            const dashRight = document.querySelector('.dashboard-right')
+
+            bars.addEventListener('click', (e) => {
+                sidebar.classList.toggle('toggle-sidebar')
+                dashRight.classList.toggle('mar-left')
+            })
+        </script>
+
+        <script>
+            google.charts.load('current', {'packages':['line']});
+      google.charts.setOnLoadCallback(drawChart);
+
+    function drawChart() {
+
+      var data = new google.visualization.DataTable();
+      data.addColumn('number', 'Day');
+      data.addColumn('number', 'Last 6 months');
+      data.addColumn('number', 'Last 3 months');
+      data.addColumn('number', 'Last 7 Days');
+
+      data.addRows([
+        [1,  37.8, 80.8, 41.8],
+        [2,  30.9, 69.5, 32.4],
+        [3,  25.4,   57, 25.7],
+        [4,  11.7, 18.8, 10.5],
+        [5,  11.9, 17.6, 10.4],
+        [6,   8.8, 13.6,  7.7],
+        [7,   7.6, 12.3,  9.6],
+        [8,  12.3, 29.2, 10.6],
+        [9,  16.9, 42.9, 14.8],
+        [10, 12.8, 30.9, 11.6],
+        [11,  5.3,  7.9,  4.7],
+        [12,  6.6,  8.4,  5.2],
+        [13,  4.8,  6.3,  3.6],
+        [14,  4.2,  6.2,  3.4]
+      ]);
+
+      var options = {
+        chart: {
+          title: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+          subtitle: 'in millions of dollars (USD)'
+        },
+        width: 900,
+        height: 500,
+        axes: {
+          x: {
+            0: {side: 'top'}
+          }
+        }
+      };
+
+      var chart = new google.charts.Line(document.getElementById('line_top_x'));
+
+      chart.draw(data, google.charts.Line.convertOptions(options));
+    }
+
+        </script>
+    </body>
+
+    </html>
